@@ -1,0 +1,342 @@
+
+# Machine Learning – Important Interview Topics
+
+## 1. Linear Regression and Logistic Regression
+
+### Linear Regression
+- A supervised learning algorithm used to predict continuous numerical values.
+- Finds the best-fit line between input and output variables.
+- Example: Predicting house prices based on area.
+
+**Formula:**
+y = mx + c
+
+### Logistic Regression
+- A supervised learning algorithm mainly used for classification.
+- Predicts the probability of a class using the sigmoid function.
+- Example: Predicting whether an email is spam or not spam.
+
+**Sigmoid Function:**
+σ(z) = 1 / (1 + e^(-z))
+
+| Linear Regression | Logistic Regression |
+|---|---|
+| Predicts continuous values | Predicts class probabilities |
+| Used for regression | Used for classification |
+| Best-fit line | Sigmoid function |
+
+---
+
+## 2. Cost Functions and Gradient Descent
+
+### Cost Function
+- Measures the difference between actual and predicted values.
+- Helps determine how well a model performs.
+- The goal is to minimize the cost function.
+
+**Mean Squared Error:**
+MSE = (1/n) * Σ(y - ŷ)²
+
+### Gradient Descent
+- An optimization algorithm used to minimize the cost function.
+- Updates model parameters iteratively to reduce prediction errors.
+- Moves towards the minimum cost.
+
+**Parameter Update:**
+θ = θ - α * (∂J(θ)/∂θ)
+
+Where:
+- θ = Model parameter
+- α = Learning rate
+- J(θ) = Cost function
+
+### Types of Gradient Descent
+1. Batch Gradient Descent – Uses the entire dataset.
+2. Stochastic Gradient Descent – Uses one training sample at a time.
+3. Mini-Batch Gradient Descent – Uses a small batch of samples.
+
+---
+
+## 3. Bias-Variance Tradeoff
+
+### Bias
+- Error caused by overly simple assumptions in a model.
+- High bias leads to underfitting.
+
+### Variance
+- Error caused by the model being too sensitive to training data.
+- High variance leads to overfitting.
+
+### Bias-Variance Tradeoff
+- Balancing bias and variance to achieve good generalization.
+- The goal is to minimize total prediction error.
+
+| High Bias | High Variance |
+|---|---|
+| Underfitting | Overfitting |
+| Model too simple | Model too complex |
+| Poor training performance | Good training performance |
+| Poor testing performance | Poor testing performance |
+
+---
+
+## 4. Overfitting and Underfitting
+
+### Overfitting
+- Model performs very well on training data but poorly on unseen data.
+- Memorizes training data, including noise.
+- Can be reduced using regularization, pruning, cross-validation and more data.
+
+### Underfitting
+- Model is too simple to learn underlying patterns.
+- Performs poorly on both training and testing data.
+- Can be reduced by increasing model complexity or improving features.
+
+| Overfitting | Underfitting |
+|---|---|
+| Model too complex | Model too simple |
+| Low training error | High training error |
+| High testing error | High testing error |
+| High variance | High bias |
+
+---
+
+## 5. Regularization (L1 and L2)
+
+### Regularization
+- A technique used to prevent overfitting.
+- Adds a penalty to the loss function to control model complexity.
+
+### L1 Regularization (Lasso)
+- Adds the absolute values of coefficients as a penalty.
+- Can make some coefficients exactly zero.
+- Performs feature selection.
+
+**Formula:**
+J = MSE + λ * Σ|w|
+
+### L2 Regularization (Ridge)
+- Adds squared coefficients as a penalty.
+- Reduces large coefficient values.
+- Usually does not make coefficients exactly zero.
+
+**Formula:**
+J = MSE + λ * Σw²
+
+| L1 (Lasso) | L2 (Ridge) |
+|---|---|
+| Absolute penalty | Squared penalty |
+| Can make weights zero | Shrinks weights |
+| Performs feature selection | Retains features |
+| Sparse models | Smaller coefficients |
+
+---
+
+## 6. Decision Trees and Random Forest
+
+### Decision Tree
+- A supervised learning algorithm that makes predictions using a tree-like structure.
+- Splits data based on conditions.
+- Contains root nodes, decision nodes and leaf nodes.
+- Used for classification and regression.
+- Example: Predicting whether a student passes based on study hours.
+
+**Example:**
+
+       Study hours > 5?
+          /       \
+        Yes        No
+         |          |
+       PASS       FAIL
+
+### Random Forest
+- An ensemble learning algorithm that combines multiple decision trees.
+- Uses bagging to train trees on different random samples.
+- Uses majority voting for classification.
+- Uses averaging for regression.
+- Reduces overfitting compared to a single decision tree.
+
+**Example:**
+
+Tree 1 → PASS
+Tree 2 → PASS
+Tree 3 → FAIL
+Tree 4 → PASS
+Tree 5 → PASS
+
+Final Prediction → PASS (Majority Voting)
+
+| Decision Tree | Random Forest |
+|---|---|
+| Uses one tree | Uses multiple trees |
+| Simple algorithm | Ensemble algorithm |
+| More prone to overfitting | Reduces overfitting |
+| Easy to interpret | Harder to interpret |
+| Single prediction | Combines predictions |
+
+---
+
+## 7. SVM and KNN
+
+### SVM (Support Vector Machine)
+- A supervised learning algorithm used for classification and regression.
+- Finds the optimal hyperplane that separates different classes.
+- Maximizes the margin between classes.
+- Support vectors are data points closest to the decision boundary.
+- Example: Classifying emails as spam or not spam.
+
+### KNN (K-Nearest Neighbors)
+- A supervised learning algorithm used for classification and regression.
+- Finds the K nearest data points based on distance.
+- Uses majority voting for classification.
+- Uses averaging for regression.
+- Example: Classifying a fruit based on nearby fruits.
+
+| SVM | KNN |
+|---|---|
+| Finds optimal hyperplane | Finds nearest neighbors |
+| Model-based learning | Instance-based learning |
+| Uses support vectors | Uses distance |
+| Effective in high-dimensional spaces | Sensitive to irrelevant features and scaling |
+
+---
+
+## 8. Naive Bayes
+
+### Naive Bayes
+- A supervised learning algorithm based on Bayes' Theorem.
+- Uses probability to predict the class of a data point.
+- Assumes features are conditionally independent given the class.
+- Commonly used in spam detection and text classification.
+
+**Bayes' Theorem:**
+P(A|B) = P(B|A) * P(A) / P(B)
+
+**Example:**
+- An email contains the word "Congratulations".
+- Naive Bayes calculates the probability of the email being spam based on the occurrence of words in spam and non-spam emails.
+
+### Types of Naive Bayes
+1. Gaussian Naive Bayes – Used for continuous numerical data.
+2. Multinomial Naive Bayes – Used for word counts and text classification.
+3. Bernoulli Naive Bayes – Used for binary features.
+
+---
+
+## 9. Ensemble Learning (Bagging, Boosting, XGBoost)
+
+### Ensemble Learning
+- Combines multiple machine learning models to improve prediction performance.
+- Combines predictions from multiple learners to produce a better final model.
+
+### Bagging (Bootstrap Aggregating)
+- Trains multiple models independently.
+- Uses different random samples of training data.
+- Combines predictions using voting or averaging.
+- Mainly reduces variance.
+- Example: Random Forest.
+
+### Boosting
+- Trains models sequentially.
+- Each new model focuses on correcting errors made by previous models.
+- Combines predictions to improve accuracy.
+- Can reduce bias and variance.
+- Examples: AdaBoost and Gradient Boosting.
+
+### XGBoost (Extreme Gradient Boosting)
+- An optimized implementation of Gradient Boosting.
+- Builds trees sequentially to correct previous errors.
+- Uses regularization to control overfitting.
+- Supports parallel computation during tree construction, such as evaluating candidate splits.
+
+| Bagging | Boosting |
+|---|---|
+| Models trained independently | Models trained sequentially |
+| Uses random samples | Focuses on previous errors |
+| Mainly reduces variance | Can reduce bias and variance |
+| Example: Random Forest | Examples: AdaBoost, XGBoost |
+
+### Gradient Boosting vs XGBoost
+
+| Gradient Boosting | XGBoost |
+|---|---|
+| Standard boosting algorithm | Optimized boosting implementation |
+| Generally slower | Includes performance optimizations |
+| Regularization varies by implementation | Built-in regularization |
+| Less extensive optimization | Parallel split finding |
+
+---
+
+## 10. Model Evaluation and Cross-Validation
+
+### Model Evaluation
+- Measures how well a trained machine learning model performs on unseen data.
+
+### Classification Metrics
+
+**1. Accuracy**
+- Percentage of correct predictions.
+
+Accuracy = (TP + TN) / (TP + TN + FP + FN)
+
+**2. Precision**
+- Out of all positive predictions, how many are actually positive?
+
+Precision = TP / (TP + FP)
+
+**3. Recall**
+- Out of all actual positive cases, how many were correctly identified?
+
+Recall = TP / (TP + FN)
+
+**4. F1 Score**
+- Harmonic mean of precision and recall.
+
+F1 = 2 * (Precision * Recall) / (Precision + Recall)
+
+**5. Confusion Matrix**
+- Shows True Positives, True Negatives, False Positives and False Negatives.
+
+### Regression Metrics
+1. MAE – Mean Absolute Error.
+2. MSE – Mean Squared Error.
+3. RMSE – Root Mean Squared Error.
+4. R² Score – Measures how much variance in the target variable is explained by the model.
+
+### Cross-Validation
+- A technique used to evaluate model performance across multiple train-test splits.
+- Helps determine whether a model generalizes well.
+- Reduces dependence on a single train-test split.
+
+### K-Fold Cross-Validation
+- Divides the dataset into K equal folds.
+- Uses K-1 folds for training.
+- Uses the remaining fold for testing.
+- Repeats the process K times.
+- Calculates the average performance across all K iterations.
+
+**Example: 5-Fold Cross-Validation**
+- Dataset is divided into 5 folds.
+- Each fold is used once for testing.
+- Remaining 4 folds are used for training.
+- Final result is the average of all 5 evaluations.
+
+### Types of Cross-Validation
+1. K-Fold Cross-Validation.
+2. Stratified K-Fold.
+3. Leave-One-Out Cross-Validation (LOOCV).
+
+---
+
+## Quick Revision – Important Differences
+
+| Topics | Key Difference |
+|---|---|
+| Linear vs Logistic | Regression vs Classification |
+| L1 vs L2 | Feature selection vs Weight shrinkage |
+| Bias vs Variance | Simplicity error vs Sensitivity to data |
+| Overfitting vs Underfitting | Memorizing vs Failing to learn |
+| Decision Tree vs Random Forest | One tree vs Multiple trees |
+| SVM vs KNN | Hyperplane vs Nearest neighbors |
+| Bagging vs Boosting | Independent vs Sequential |
+| MAE vs MSE | Absolute error vs Squared error |
